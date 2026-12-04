@@ -1,133 +1,201 @@
 <div align="center">
 
-<img src="assets/banner.png" width="100%" alt="Repository Guardian">
+<img src="assets/banner.png" width="100%" alt="Repository Guardian — Эгида архива">
 
 # REPOSITORY GUARDIAN
 
-### ASSET GUARD
+### TUDERDEV ASSET GUARD
 
 **ЭГИДА АРХИВА**
 
-*An elegant order for digital worlds.*
+*Where order protects creation.*
 
-![Python](https://img.shields.io/badge/Python-3.11%2B-315C48?style=flat-square&logo=python&logoColor=E8DFC9)
-![CLI](https://img.shields.io/badge/Interface-CLI-C5A66A?style=flat-square)
-![Status](https://img.shields.io/badge/Project-Hackathon-315C48?style=flat-square)
+![Python](https://img.shields.io/badge/Python-3.8%2B-315C48?style=flat-square&logo=python&logoColor=E8DFC9)
+![Interface](https://img.shields.io/badge/Interface-CLI-C5A66A?style=flat-square)
+![Project](https://img.shields.io/badge/Project-Game%20Development-315C48?style=flat-square)
 
 </div>
 
 ---
 
-<div align="center">
+## 01 / О проекте
 
-**━━━━━━━━━━━━━━━** <span style="color:#C5A66A">✦</span> **━━━━━━━━━━━━━━━**
+**TuderDev Asset Guard** — локальная CLI-утилита на Python для автоматической проверки игровых репозиториев.
 
-### 01 / О ПРОЕКТЕ
+Она помогает поддерживать порядок в проекте: проверяет имена файлов и папок, находит дубликаты, контролирует игровые ресурсы и помогает безопасно устранять найденные проблемы.
 
-</div>
+## 02 / Возможности
 
-**Repository Guardian (Asset Guard)** — локальная CLI-утилита на Python для автоматической проверки игровых репозиториев.
-
-Инструмент помогает поддерживать порядок в файлах, находить дубликаты и контролировать игровые ресурсы, предотвращая накопление технического беспорядка в проекте.
-
-<div align="center">
-
-<span style="color:#315C48">━━━━━━━━━━━━━━━━━━━━━━━━━━━━</span>
-
-### 02 / ВОЗМОЖНОСТИ
-
-</div>
-
-| Модуль | Описание |
+| Модуль | Что делает |
 |:---|:---|
-| **Name Checker** | Проверка имён файлов, форматов названий, запрещённых символов и лишних суффиксов. |
-| **Duplicate Finder** | Поиск побайтовых дубликатов, совпадений регистра и визуально одинаковых изображений. |
-| **Asset Inspector** | Контроль размера ассетов, разрешения текстур, расхода VRAM и Power-of-Two. |
-| **CLI Reporter** | Вывод результатов проверки и создание отчётов JSON / Markdown. |
+| **Name Checker** | Проверяет имена файлов и папок, стили `snake_case`, `PascalCase`, `kebab-case`, запрещённые символы, лишние суффиксы и игровые префиксы. |
+| **Duplicate Finder** | Находит побайтовые дубликаты, конфликты регистра и визуально одинаковые изображения. |
+| **Asset Inspector** | Проверяет размер файлов, разрешение текстур, примерный расход VRAM и соответствие Power-of-Two. |
+| **Auto-Fix** | Исправляет некорректные имена файлов и связанные `.meta`-файлы Unity. |
+| **Quarantine** | Перемещает проблемные файлы в `_ReviewRequired`, сохраняя структуру папок. |
+| **CLI Reporter** | Выводит результаты проверки и сохраняет отчёты в JSON и Markdown. |
 
 Поддерживаются пресеты для **Unreal Engine** и **Unity**.
 
-<div align="center">
+## 03 / Запуск приложения
 
-<span style="color:#C5A66A">━━━━━━━━━━━━━━━━━━━━━━━━━━━━</span>
+### Через лаунчер
 
-### 03 / НАЧАЛО РАБОТЫ
+Основной способ запуска — файл **`ЗАПУСК.bat`**.
 
-</div>
+1. Запустите `ЗАПУСК.bat` двойным щелчком.
+2. Выберите нужное действие в меню.
+3. Укажите папку игрового проекта через проводник или перетащите её в окно запуска (Drag & Drop).
 
-**Требования:** Python 3.11 или новее. Базовый запуск не требует установки дополнительных зависимостей.
+Лаунчер предоставляет меню из шести действий и позволяет пользоваться утилитой без ручного ввода команд Python.
+
+### Визуальные режимы
+
+В приложении доступны два варианта оформления:
+
+- **Standard Edition** — классическая тема для повседневной работы.
+- **New Year Edition** — праздничная тема с новогодней ёлочкой и гирляндой.
+
+Оба режима сохраняют функциональность программы — меняется только оформление интерфейса.
+
+Для выбора классической темы через CLI используется параметр:
 
 ```powershell
-# Создать демонстрационный репозиторий
-python create_demo_repo.py
+--theme classic
+```
 
-# Запустить проверку
-python -m asset_guard demo_game_repo
+### Через командную строку
+
+Требуется Python. Для запуска базовой проверки:
+
+```powershell
+python -m asset_guard path/to/your/game
+```
+
+Выбор игрового движка:
+
+```powershell
+python -m asset_guard path/to/your/game --preset unreal
+python -m asset_guard path/to/your/game --preset unity
 ```
 
 <details>
-<summary><b>Дополнительные команды</b></summary>
+<summary><strong>Дополнительные команды</strong></summary>
 
-**Выбор игрового движка**
+**Исправление и очистка**
+
 ```powershell
-python -m asset_guard demo_game_repo --preset unreal
-python -m asset_guard demo_game_repo --preset unity
+python -m asset_guard path/to/your/game --fix-names
+python -m asset_guard path/to/your/game --clean
 ```
 
-**Проверка отдельных файлов**
+**Выбор файлов для проверки**
+
 ```powershell
-python -m asset_guard demo_game_repo --files assets/textures/texture.png
-python -m asset_guard demo_game_repo --paths-file changed_files.txt
+python -m asset_guard path/to/your/game --files file1.png file2.jpg
+python -m asset_guard path/to/your/game --paths-file changed_files.txt
+python -m asset_guard path/to/your/game --stdin
 ```
 
-**Сохранение отчётов**
-```powershell
-python -m asset_guard demo_game_repo --json report.json --markdown report.md
-```
+**Настройка и дополнительные режимы**
 
-**Настройка проекта**
 ```powershell
 python -m asset_guard path/to/your/game --init
+python -m asset_guard path/to/your/game --install-hook
+python -m asset_guard path/to/your/game --watch
 ```
 
-**Проверка перед коммитом**
+**Экспорт отчётов**
+
 ```powershell
-python -m asset_guard path/to/your/game --install-hook
+python -m asset_guard path/to/your/game --json report.json --markdown report.md
 ```
 
 </details>
 
-<div align="center">
+## 04 / Технические особенности
 
-<span style="color:#315C48">━━━━━━━━━━━━━━━━━━━━━━━━━━━━</span>
+### Анализ текстур
 
-### 04 / ТЕСТИРОВАНИЕ
+Asset Guard считывает заголовок изображения, не загружая целиком весь файл в оперативную память. Это позволяет определять размеры текстур и проверять их характеристики с меньшими затратами ресурсов.
 
-</div>
+Поддерживаются заголовки форматов PNG, JPEG, WebP, BMP, GIF и TGA.
+
+### Поиск дубликатов
+
+Для поиска побайтовых дубликатов используется три этапа:
+
+```text
+FILE SIZE → PARTIAL BLAKE2B → FULL SHA-256
+```
+
+1. Сравнение размеров файлов.
+2. Сравнение первых и последних 8 КБ с помощью BLAKE2b.
+3. Полная проверка совпавших кандидатов с помощью SHA-256.
+
+Полное хеширование выполняется потоково, блоками по 64 КБ.
+
+### Контроль ресурсов и безопасность
+
+- Проверка разрешения текстур и соответствия Power-of-Two.
+- Оценка примерного расхода VRAM с учётом mipmaps.
+- Исключение служебных директорий из сканирования.
+- Защита от конфликтов имён и совпадений регистра в Windows.
+- Безопасное переименование через временное имя.
+- Перенос проблемных файлов в `_ReviewRequired` вместо безвозвратного удаления.
+
+<details>
+<summary><strong>Техническая справка</strong></summary>
+
+| Особенность | Реализация |
+|:---|:---|
+| Проверка имён | O(N) по количеству файлов |
+| Чтение заголовков изображений | Первые 64 байта |
+| Частичный хеш | BLAKE2b |
+| Полный хеш | SHA-256 |
+| Размер блока при полном хешировании | 64 КБ |
+| Конфигурация | `.assetguard.toml` |
+
+Для визуального сравнения изображений и дополнительной обработки форматов используется Pillow.
+
+</details>
+
+## 05 / Технологии
+
+- **Python** — основная логика приложения.
+- **CLI** — интерфейс командной строки.
+- **Pillow** — обработка и сравнение изображений.
+- **TOML** — конфигурация проекта.
+- **Git / GitHub** — контроль версий и совместная разработка.
+
+## 06 / Тестирование
+
+Проект включает 15 автоматических тестов, охватывающих проверку имён, поиск дубликатов, анализ изображений, конфигурацию, исправление файлов, карантин и работу Git-хука.
+
+Запуск тестов:
 
 ```powershell
 python -m unittest discover -s tests -v
 ```
 
-<div align="center">
+## 07 / Структура проекта
 
-<span style="color:#C5A66A">━━━━━━━━━━━━━━━━━━━━━━━━━━━━</span>
+| Файл | Назначение |
+|:---|:---|
+| `ЗАПУСК.bat` | Запуск приложения |
+| `launcher.py` | Меню, выбор папки и Drag & Drop |
+| `asset_guard/cli.py` | Обработка команд и аргументов |
+| `asset_guard/scanner.py` | Сканирование, исправление и карантин |
+| `asset_guard/checks.py` | Проверки файлов, папок и дубликатов |
+| `asset_guard/image_probe.py` | Анализ заголовков изображений |
+| `asset_guard/models.py` | Модели данных и расчёты |
+| `asset_guard/config.py` | Загрузка конфигурации |
+| `asset_guard/reporter.py` | Вывод и экспорт отчётов |
+| `tests/test_asset_guard.py` | Автоматические тесты |
 
-### 05 / ТЕХНОЛОГИИ
+## 08 / Команда
 
-</div>
-
-`Python 3.11+` &nbsp; · &nbsp; `CLI` &nbsp; · &nbsp; `Git` &nbsp; · &nbsp; `GitHub` &nbsp; · &nbsp; `Pillow`
-
-<div align="center">
-
-<span style="color:#315C48">━━━━━━━━━━━━━━━━━━━━━━━━━━━━</span>
-
-### 06 / КОМАНДА
-
-**ЭГИДА АРХИВА**
-
-</div>
+**Эгида архива**
 
 | Участник | Роль |
 |:---|:---|
@@ -141,8 +209,6 @@ python -m unittest discover -s tests -v
 
 <div align="center">
 
-<span style="color:#C5A66A">✦</span>
-
 ### REPOSITORY GUARDIAN
 
 **Разработано для кейса TuderDev**
@@ -150,7 +216,5 @@ python -m unittest discover -s tests -v
 НКЭиВТ · Hackathon 2026
 
 *Where order protects creation.*
-
-<span style="color:#315C48">━━━━━━━━━━━━━━━━━━━━━━━━━━━━</span>
 
 </div>

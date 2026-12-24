@@ -4,6 +4,8 @@
   "type": "module",
   "scripts": {
     "test": "node --test tests/*.test.js",
-    "check": "node --check js/models.js && node --check js/storage.js && node --check js/api-adapter.js && node --check js/i18n.js && node --check js/popup.js && node --check js/dashboard.js"
+    "check": "node --check js/models.js && node --check js/storage.js && node --check js/api-adapter.js && node --check js/i18n.js && node --check js/popup.js && node --check js/dashboard.js",
+    "build": "node scripts/build-release.js",
+    "build:all": "node scripts/build-release.js"
   }
 }

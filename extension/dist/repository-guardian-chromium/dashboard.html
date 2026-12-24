@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en" data-theme="forest">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Repository Guardian Dashboard</title>
+    <link rel="stylesheet" href="css/styles.css">
+  </head>
+  <body class="dashboard-body">
+    <aside class="sidebar">
+      <header class="brand">
+          <span class="brand-mark" aria-hidden="true">
+            <svg class="icon" viewBox="0 0 24 24"><path d="M12 21V9"/><path d="M12 13c-4.2 0-7-2.8-7-7 4.2 0 7 2.8 7 7Z"/><path d="M12 10c0-4 2.8-6.7 7-7 0 4-2.8 7-7 7Z"/></svg>
+          </span>
+          <div class="brand-copy">
+            <strong>Repository Guardian</strong>
+            <small id="profile-name">Kept on this device</small>
+        </div>
+      </header>
+      <nav class="side-nav" aria-label="Main navigation">
+          <button class="nav-item active" data-view="overview" type="button" title="Overview">
+            <svg class="icon" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>
+            <span data-i18n="overview">Overview</span>
+          </button>
+          <button class="nav-item" data-view="projects" type="button" title="Projects">
+            <svg class="icon" viewBox="0 0 24 24"><path d="M3.5 7.5h6l1.8 2h9.2v9.5a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2Z"/><path d="M3.5 7.5V5.5a2 2 0 0 1 2-2h4l1.8 2h5.2"/></svg>
+            <span data-i18n="projects">Project scrolls</span>
+          </button>
+          <button class="nav-item" data-view="templates" type="button" title="Templates">
+            <svg class="icon" viewBox="0 0 24 24"><path d="M6 3h9l3 3v15H6Z"/><path d="M15 3v4h4"/><path d="M9 11h6M9 15h6"/></svg>
+            <span data-i18n="templates">Blueprints</span>
+          </button>
+          <button class="nav-item" data-view="settings" type="button" title="Settings">
+            <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.88l.06.06-1.86 1.86-.06-.06A1.7 1.7 0 0 0 16 18.4a1.7 1.7 0 0 0-1 .6l-.08.1V21H9.08v-1.9l-.08-.1a1.7 1.7 0 0 0-1-.6 1.7 1.7 0 0 0-1.88.34l-.06.06-1.86-1.86.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-.6-1H2v-4h2l.1-.08a1.7 1.7 0 0 0 .5-1.9 1.7 1.7 0 0 0-.34-1.88l-.06-.06L6.06 4.22l.06.06A1.7 1.7 0 0 0 8 4.6a1.7 1.7 0 0 0 1-.6l.08-.1V2h5.84v1.9l.08.1a1.7 1.7 0 0 0 1 .6 1.7 1.7 0 0 0 1.88-.34l.06-.06 1.86 1.86-.06.06A1.7 1.7 0 0 0 19.4 8a1.7 1.7 0 0 0 .6 1H22v4h-2l-.1.08a1.7 1.7 0 0 0-.5 1.92Z"/></svg>
+            <span data-i18n="settings">Preferences</span>
+          </button>
+      </nav>
+        <div class="local-status"><span class="status-dot"></span><span data-i18n="storedLocally">Kept on this device</span></div>
+    </aside>
+    <main id="dashboard-main" class="dashboard-main"></main>
+    <script type="module" src="js/dashboard.js?v=20261224"></script>
+  </body>
+</html>

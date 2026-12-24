@@ -17,7 +17,9 @@ export const DEFAULT_PROFILE = {
   tools: [],
 };
 
-export function createStorage(adapter = globalThis.chrome?.storage?.local) {
+export function createStorage(
+  adapter = globalThis.browser?.storage?.local ?? globalThis.chrome?.storage?.local,
+) {
   if (!adapter) {
     adapter = {
       get(keys, callback) {
@@ -46,8 +48,10 @@ export function createStorage(adapter = globalThis.chrome?.storage?.local) {
       },
     };
   }
+  const promiseApi = globalThis.browser?.storage?.local === adapter;
 
   async function get(keys) {
+    if (promiseApi) return adapter.get(keys);
     return new Promise((resolve, reject) => {
       try {
         adapter.get(keys, (result) => {
@@ -62,6 +66,7 @@ export function createStorage(adapter = globalThis.chrome?.storage?.local) {
   }
 
   async function set(values) {
+    if (promiseApi) return adapter.set(values);
     return new Promise((resolve, reject) => {
       try {
         adapter.set(values, () => {
@@ -76,6 +81,7 @@ export function createStorage(adapter = globalThis.chrome?.storage?.local) {
   }
 
   async function remove(keys) {
+    if (promiseApi) return adapter.remove(keys);
     return new Promise((resolve, reject) => {
       try {
         adapter.remove(keys, () => {

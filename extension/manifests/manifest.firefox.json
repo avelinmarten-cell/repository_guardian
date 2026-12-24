@@ -1,0 +1,21 @@
+{
+  "manifest_version": 3,
+  "name": "Repository Guardian",
+  "description": "A local-first workspace companion for game and software project organization.",
+  "version": "0.1.0",
+  "permissions": ["storage"],
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "repository-guardian@avelinmarten-cell",
+      "strict_min_version": "109.0"
+    }
+  },
+  "action": {
+    "default_title": "Repository Guardian",
+    "default_popup": "popup.html"
+  },
+  "options_ui": {
+    "page": "dashboard.html",
+    "open_in_tab": true
+  }
+}

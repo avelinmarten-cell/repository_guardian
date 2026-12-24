@@ -6,7 +6,9 @@ const content = document.querySelector("#popup-content");
 const openDashboard = document.querySelector("#open-dashboard");
 
 openDashboard.addEventListener("click", () => {
-  if (globalThis.chrome?.runtime?.openOptionsPage) {
+  if (globalThis.browser?.runtime?.openOptionsPage) {
+    browser.runtime.openOptionsPage();
+  } else if (globalThis.chrome?.runtime?.openOptionsPage) {
     chrome.runtime.openOptionsPage();
   } else {
     globalThis.location.href = "dashboard.html";

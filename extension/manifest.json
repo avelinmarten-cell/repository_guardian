@@ -1,0 +1,12 @@
+{
+  "manifest_version": 3,
+  "name": "Repository Guardian",
+  "description": "A local-first workspace companion for game and software project organization.",
+  "version": "0.1.0",
+  "permissions": ["storage"],
+  "action": {
+    "default_title": "Repository Guardian",
+    "default_popup": "popup.html"
+  },
+  "options_page": "dashboard.html"
+}

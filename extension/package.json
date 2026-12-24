@@ -1,0 +1,9 @@
+{
+  "name": "repository-guardian-extension",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "check": "node --check js/models.js && node --check js/storage.js && node --check js/api-adapter.js && node --check js/popup.js && node --check js/dashboard.js"
+  }
+}

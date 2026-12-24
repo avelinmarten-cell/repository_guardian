@@ -1,0 +1,47 @@
+# Конфигурация TuderDev Asset Guard
+# Положите этот файл как .assetguard.toml в корень репозитория проекта.
+
+[general]
+preset = "default"
+ignore_dirs = [
+    ".git", ".svn", ".hg", ".vs", ".idea", ".vscode", "__pycache__",
+    "node_modules", "Library", "Temp", "Obj", "Build", "Builds", "Logs",
+    "Intermediate", "Saved", "DerivedDataCache", "Binaries", "_ReviewRequired", "Отчёты",
+]
+ignore_extensions = [".meta", ".pyc", ".log", ".tmp", ".lock"]
+forbidden_extensions = [".psd", ".blend1", ".bak", ".swp", ".ds_store", ".db"]
+
+[naming]
+style = "snake_case"
+allow_cyrillic = false
+allow_spaces = false
+max_length = 64
+banned_words = [
+    "final", "new", "copy", "temp", "tmp", "test", "draft",
+    "backup", "old", "untitled", "финал", "финальный", "финальная",
+    "новый", "новая", "копия", "тест", "безымянный",
+]
+ignore_filenames = ["README.md", "LICENSE", ".gitignore", ".gitattributes", ".assetguard.toml"]
+custom_regex = ""
+
+[naming.prefixes]
+enabled = false
+
+[weights]
+default_max_mb = 15.0
+texture_max_mb = 5.0
+audio_max_mb = 10.0
+model_max_mb = 20.0
+video_max_mb = 50.0
+
+[textures]
+max_width = 2048
+max_height = 2048
+require_power_of_two = true
+npot_exempt_dirs = ["ui", "icons", "fonts", "screenshots"]
+max_vram_mb = 32.0
+
+[duplicates]
+check_exact = true
+check_case_collisions = true
+min_size_bytes = 1

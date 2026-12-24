@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en" data-theme="forest">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Repository Guardian Dashboard</title>
+    <link rel="stylesheet" href="css/styles.css">
+  </head>
+  <body class="dashboard-body">
+    <aside class="sidebar">
+      <header class="brand">
+        <span class="brand-mark" aria-hidden="true">RG</span>
+        <div>
+          <strong>Repository Guardian</strong>
+          <small id="profile-name">Local workspace</small>
+        </div>
+      </header>
+      <nav class="side-nav" aria-label="Main navigation">
+        <button class="nav-item active" data-view="overview" type="button">Overview</button>
+        <button class="nav-item" data-view="projects" type="button">Projects</button>
+        <button class="nav-item" data-view="templates" type="button">Templates</button>
+        <button class="nav-item" data-view="settings" type="button">Settings</button>
+      </nav>
+      <div class="local-status"><span></span> Stored locally</div>
+    </aside>
+    <main id="dashboard-main" class="dashboard-main"></main>
+    <script type="module" src="js/dashboard.js"></script>
+  </body>
+</html>
